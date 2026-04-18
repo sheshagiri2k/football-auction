@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;900&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-headline: "Space Grotesk", sans-serif;
+  --font-body: "Manrope", sans-serif;
+  --font-sans: "Manrope", sans-serif;
+
+  --color-primary: #f3ffca;
+  --color-primary-container: #cafd00;
+  --color-primary-dim: #beee00;
+  --color-on-primary-fixed: #3a4a00;
+  
+  --color-secondary: #00cffc;
+  --color-secondary-container: #00677f;
+  
+  --color-tertiary: #ffe792;
+  --color-tertiary-container: #ffd709;
+  
+  --color-background: #0d0e10;
+  --color-surface: #0d0e10;
+  --color-surface-container-lowest: #000000;
+  --color-surface-container-low: #121316;
+  --color-surface-container: #181a1c;
+  --color-surface-container-high: #1e2022;
+  --color-surface-container-highest: #242629;
+  --color-surface-bright: #2b2c2f;
+  
+  --color-on-surface: #fdfbfe;
+  --color-on-surface-variant: #ababad;
+  --color-outline: #757578;
+  --color-outline-variant: #47484a;
+
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.5rem;
+  --radius-full: 0.75rem;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-on-surface font-body antialiased;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-surface-bright/40 backdrop-blur-[24px];
+    border-top: 1px solid rgba(243, 255, 202, 0.1);
+    border-left: 1px solid rgba(243, 255, 202, 0.1);
+  }
+
+  .text-gradient-primary {
+    @apply bg-clip-text text-transparent bg-gradient-to-br from-primary to-primary-container;
+  }
+
+  .bg-gradient-primary {
+    @apply bg-gradient-to-br from-primary to-primary-container;
+  }
+
+  .hero-bg {
+    background-image: linear-gradient(to bottom, rgba(13, 14, 16, 0.3), rgba(13, 14, 16, 1)), url('https://picsum.photos/seed/stadium/1920/1080?blur=10');
+    background-size: cover;
+    background-position: center;
+  }
+}
+
+/* Hide scrollbar for clean UI */
+::-webkit-scrollbar {
+  display: none;
+}
+* {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
